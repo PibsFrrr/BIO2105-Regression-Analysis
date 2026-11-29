@@ -184,10 +184,15 @@ print(paste("Sample mean y_bar      :", round(y_bar, 6)))
 print(paste("Predicted y at x_bar   :", round(y_hat_at_xbar, 6)))
 ```
 
-> **Your Interpretation (Task 5):**
->
-> - Write the fitted regression equation $\hat{y} = b_0 + b_1 x$.
-> - Interpret the slope $b_1$ in the context of black cherry trees, and explain whether the intercept $b_0$ has a physically meaningful interpretation here.
+### Interpretation
+
+> **Fitted regression equation:**
+  $$\hat{y} = -36.943459 + 5.065856x$$
+  *(where $x$ is tree girth in inches and $\hat{y}$ is predicted timber volume in cubic feet*
+
+> **Slope ($b_1 = `r round(b1,2) `$):**For every $1\text{-inch}$ increase in black cherry tree girth, the predicted timber volume increases by **$5.07\text{cubic feet}$** on average, within the observed range of girths
+
+> **Intercept ($b_0 = `r round(b0, 2)`$):** This represents the predicted timber volume when tree girth is $0\text{ inches}$. However, it does not have a physically meaningful interpretation here because a tree cannot have a girth of $0\text{ inches}$ or a negative timber volume ($-36.94\text{ cubic feet}$), and $x = 0$ lies far outside the observed data range (extrapolation).
 
 ------------------------------------------------------------------------
 
@@ -201,9 +206,11 @@ print(paste("R-squared from summary():", round(r_squared, 6)))
 print(paste("r^2 from correlation   :", round(r_builtin^2, 6)))
 ```
 
-> **Your Interpretation (Task 6):**
->
-> - State the value of $R^2$ as a percentage and interpret what it tells us about the variation in timber volume explained by tree girth.
+### Interpretation
+
+> **Value of $R^2$:** $R^2 = `r round(r_squared, 5)`$, or **`r round(r_squared * 100, 2)`%** ($93.53\%$).
+
+> **Interpretation:** Approximately **$93.53\%$** of the total variation in black cherry tree timber volume is explained by its linear relationship with tree girth, while the remaining **$6.47\%$** of the variation is due to other factors (such as tree height, trunk taper, or natural biological variation).
 
 ------------------------------------------------------------------------
 

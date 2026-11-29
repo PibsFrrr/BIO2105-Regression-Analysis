@@ -239,8 +239,10 @@ print(round(pi_indiv, 3))
 
 > **Your Interpretation (Task 7):**
 >
-> - Report the $t$-statistic, $p$-value, and 95% confidence interval for the slope $\beta_1$, and state your conclusion regarding $H_0: \beta_1 = 0$ at $\alpha = 0.05$.
-> - Compare the width of the 95% confidence interval and the 95% prediction interval at `Girth = 14` inches, and explain mathematically why the prediction interval is wider.
+> Dataset of trees reports a t-statistic of (t value= 20.48), p-value (= < 2.2e-16), and 95% confidence level for slope (beta_1 2.5% = 4.559914, 97.5% = 5.571799) 
+. This dataset test if there is significance between tree girth and timber volume, and whether or not tree girth can predict timber volume. Null hypothesis is that regression line of beta_1 equals to zero and the alternative is that the regression line does not equal to zero(H0 : β1 = 0 vs. Ha : β1̸ = 0). With the values we have, we are able to disprove the null hypothesis.
+
+> - Width and Girth in 14 inches was found in confidence interval (ci lower = 32.371, upper = 35.586), in prediction interval (pi lower = 25.135, upper = 42.822). The reasons as to why prediction intervals have a wider width at 14 inches is because the formula for prediction intervals always contain a portion of an extra square root compared that to the formula of the confidence interval. So their standard error would be much larger.
 
 ------------------------------------------------------------------------
 

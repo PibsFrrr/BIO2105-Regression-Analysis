@@ -17,7 +17,6 @@
 # ==============================================================================
 # Task 1: Variable Roles & Data Exploration (2 Points)
 # ==============================================================================
-
 # Load built-in dataset
 data(trees)
 
@@ -27,16 +26,31 @@ str(trees)
 summary(trees[, c("Girth", "Volume")])
 
 #Your Interpretation (Task 1):
-# 
-# Predictor (x) = Tree Girth (Girth), inches (in).
-# Response (y) = Timber Volume (Volume), cubic feet (ft^3 / cu ft)
-# - Explain why the roles of x and y are exchangeable in correlation (r(x,y) = r(y,x)) but not symmetric in regression.
-
+# - Predictor (x) = Tree Girth (Girth), inches (in).
+# - Response (y) = Timber Volume (Volume), cubic feet (ft^3 / cu ft)
+# - Correlation is symmetric (r(x,y) = r(y,x)) because it just measures how strongly two variables move together after standardizing them into z-scores. Since multiplying two numbers gives the same answer no matter the order, flipping x and y doesn't change r. Regression is not symmetric because it actually tries to find y using x by minimizing vertical distances from the line. If you swap x and y, it minimizes horizontal distances instead, which gives you a completely different answer than your looking for.
 # ==============================================================================
 # Task 2: Scatter Plot with Fitted Regression Line (3 Points)
 # ==============================================================================
+# Fit simple linear regression model
+tree_model <- lm(Volume ~ Girth, data = trees)
 
+# Create scatter plot with OLS regression line
+plot(trees$Girth, trees$Volume,
+     xlab = "Tree Girth (inches)",
+     ylab = "Timber Volume (cubic feet)",
+     main = "Black Cherry Trees: Girth vs. Timber Volume (n = 31)",
+     pch = 19, col = "steelblue", cex = 1.2)
 
+grid(col = "gray80")
+abline(tree_model, col = "darkorange", lwd = 2)
+
+legend("topleft",
+       legend = c("Observed Trees", "OLS Regression Line"),
+       pch = c(19, NA),
+       lty = c(NA, 1),
+       col = c("steelblue", "darkorange"),
+       lwd = c(NA, 2))
 
 # ==============================================================================
 # Task 3: Pearson's Correlation Coefficient (r) — Built-in vs. Manual Formula (3 Points)

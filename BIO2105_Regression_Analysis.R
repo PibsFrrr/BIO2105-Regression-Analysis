@@ -136,6 +136,12 @@ print(paste("Sample mean y_bar     :", round(y_bar, 6)))
 print(paste("Predicted y at x_bar  :", round(y_hat_at_xbar, 6)))
 
 # Interpretation (Task 5):
+# Fitted regression equation: y_hat = -36.943459 + 5.065856x
+  (where $x$ is tree girth in inches and $\hat{y}$ is predicted timber volume in cubic feet
+
+# Slope (b1 = 5.065856): For every 1-inch increase in black cherry tree girth, the predicted timber volume increases by 5.07 cubic feet on average, within the observed range of girths
+
+# Intercept (b0 = -36.943459): This represents the predicted timber volume when tree girth is 0 inches. However, it does not have a physically meaningful interpretation here because a tree cannot have a girth of 0 inches or a negative timber volume (-36.94 cubic feet), and x = 0 lies far outside the observed data range (extrapolation).
 
 # ==============================================================================
 # Task 6: Coefficient of Determination (R^2) (2 Points)

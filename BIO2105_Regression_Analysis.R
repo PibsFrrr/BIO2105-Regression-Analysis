@@ -180,7 +180,7 @@ abline(h = 0, col = "red", lty = 2, lwd = 2)
 
 # Your Interpretation (Task 10):
 # - Linearity & Constant Variance: 
-# Even though R^2 is super high (over 0.99), the Residuals vs. Fitted plot clearly shows a U-shaped (curved) pattern instead of random scatter around the zero line. The residuals start positive for shorter women, dip negative for medium heights, and go back up to positive for taller women. This happens because the actual relationship between height and weight is slightly curved, so a straight line systematically over-predicts in the middle and under-predicts at both ends.
+# Even though R^2 is super high (0.991), the Residuals vs. Fitted plot clearly shows a U-shaped (curved) pattern instead of random scatter around the zero line. The residuals start positive for shorter women, dip negative for medium heights, and go back up to positive for taller women. This happens because the actual relationship between height and weight is slightly curved, so a straight line systematically over-predicts in the middle and under-predicts at both ends.
 # - Normality:
 # On the Normal Q-Q plot, most of the points in the middle stay close to the diagonal dashed line, but the points at the bottom-left and top-right ends bend away from the line. This means the residuals aren't completely normal because of that underlying curve in the data.
 #

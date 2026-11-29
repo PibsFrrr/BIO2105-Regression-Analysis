@@ -186,4 +186,4 @@ abline(h = 0, col = "red", lty = 2, lwd = 2)
 # - Normality: 
 # On the Normal Q-Q plot, the points in the middle stay fairly close to the diagonal reference line, but the points at both ends (the tails) pull away from the line. This suggests the residuals aren't completely normally distributed, which can be seen on the curved pattern seen in the first plot.
 # - Conclusion: 
-# Based on these plots, a high R^2 alone does not guarantee that a simple linear regression model satisfies all assumptions, checking residual plots is necessary to spot missing trends. Because the residuals form a distinct U-shape, fitting a polynomial/quadratic model (adding a height^2 term) would likely describe weight as a function of height much better.
+# Based on these plots, a high R^2 alone does not guarantee that a simple linear regression model satisfies all assumptions, checking residual plots is necessary to spot missing trends. It is because the residuals form a distinct U-shape, fitting a polynomial/quadratic model (adding a height^2 term) would likely describe weight as a function of height much better.

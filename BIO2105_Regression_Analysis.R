@@ -26,6 +26,7 @@ str(trees)
 summary(trees[, c("Girth", "Volume")])
 
 #Your Interpretation (Task 1):
+#
 # - Predictor (x) = Tree Girth (Girth), inches (in).
 # - Response (y) = Timber Volume (Volume), cubic feet (ft^3 / cu ft)
 # - Correlation is symmetric (r(x,y) = r(y,x)) because it just measures how strongly two variables move together after standardizing them into z-scores. Since multiplying two numbers gives the same answer no matter the order, flipping x and y doesn't change r. Regression is not symmetric because it actually tries to find y using x by minimizing vertical distances from the line. If you swap x and y, it minimizes horizontal distances instead, which gives you a completely different answer than your looking for.
@@ -51,6 +52,12 @@ legend("topleft",
        lty = c(NA, 1),
        col = c("steelblue", "darkorange"),
        lwd = c(NA, 2))
+
+#Your Interpretation (Task 2):
+#
+# - Direction: Using the scatter plot, it seems that the relationship between tree girth and timber volume is positive. When the tree's girth gets larger, its timber volume also increases.
+# - Form: It is mostly linear, though the points curve upward just a little bit at the very top for the thickest trees.
+# - Strength: It is very strong. Almost all the points sit pretty close to the orange regression line with no major outliers.
 
 # ==============================================================================
 # Task 3: Pearson's Correlation Coefficient (r) — Built-in vs. Manual Formula (3 Points)

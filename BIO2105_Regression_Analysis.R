@@ -179,10 +179,10 @@ grid(col = "gray80")
 abline(h = 0, col = "red", lty = 2, lwd = 2)
 
 # Your Interpretation (Task 10):
-# - Linearity & Constant Variance: 
-# Even though R^2 is super high (0.991), the Residuals vs. Fitted plot clearly shows a U-shaped (curved) pattern instead of random scatter around the zero line. The residuals start positive for shorter women, dip negative for medium heights, and go back up to positive for taller women. This happens because the actual relationship between height and weight is slightly curved, so a straight line systematically over-predicts in the middle and under-predicts at both ends.
-# - Normality:
-# On the Normal Q-Q plot, most of the points in the middle stay close to the diagonal dashed line, but the points at the bottom-left and top-right ends bend away from the line. This means the residuals aren't completely normal because of that underlying curve in the data.
 #
-# - Conclusion:
-# This means that a high R^2 alone doesn't make a simple linear model the best fit for all regression assumptions, you should always check the residual plots to catch hidden patterns. Since the residuals form a clear U-shape, adding a quadratic/polynomial term (like height^2) would probably describe weight as a function of height much better than a straight line.
+# - Linearity & Constant Variance: 
+# Even though R^2 is super high (0.991), the Residuals vs. Fitted plot clearly shows a U-shaped (curved) pattern instead of randomly scattering around the zero line. The residuals are positive for shorter heights, dip negative in the middle, and go back up to positive for taller heights. This happens because the relationship between height and weight is slightly curved, so a straight line over-predicts in the middle and under-predicts at both ends.
+# - Normality: 
+# On the Normal Q-Q plot, the points in the middle stay fairly close to the diagonal reference line, but the points at both ends (the tails) pull away from the line. This suggests the residuals aren't completely normally distributed, which can be seen on the curved pattern seen in the first plot.
+# - Conclusion: 
+# Based on these plots, a high R^2 alone does not guarantee that a simple linear regression model satisfies all assumptions, checking residual plots is necessary to spot missing trends. Because the residuals form a distinct U-shape, fitting a polynomial/quadratic model (adding a height^2 term) would likely describe weight as a function of height much better.

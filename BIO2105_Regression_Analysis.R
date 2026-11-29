@@ -163,6 +163,42 @@ print(paste("r^2 from correlation     :", round(r_bultin^2, 5)))
 # Task 7: Inference for Slope & Confidence vs. Prediction Intervals (3 Points)
 # ==============================================================================
 
+# Full regression summary and 95% CI for parameters
+summary(tree_model)
+confint(tree_model, level = 0.95)
+
+# New girth values for prediction
+new_trees <- data.frame(Girth = c(10, 14, 18))
+
+# 95% Confidence Interval for MEAN volume
+ci_mean <- predict(tree_model, newdata = new_trees, interval = "confidence", level = 0.95)
+print("95% Confidence Intervals (Mean Response):")
+print(round(ci_mean, 3))
+
+# 95% Prediction Interval for INDIVIDUAL tree volume
+pi_indiv <- predict(tree_model, newdata = new_trees, interval = "prediction", level = 0.95)
+print("95% Prediction Intervals (Individual Response):")
+print(round(pi_indiv, 3))
+
+# Your Interpretation (Task 7):
+#
+# - Hypothesis Test & CI for Slope (beta_1):
+#   From the model summary, the slope b1 = 5.066 has a t-statistic of 20.48
+#   (with df = 29 degrees of freedom) and a super small p-value of 8.64e-19
+#   (p < 2e-16). The 95% confidence interval for the true slope is [4.560, 5.572]
+#   cubic feet per inch. Since the p-value is way smaller than alpha = 0.05 (and
+#   0 is not inside the confidence interval), we reject H0: beta_1 = 0. This
+#   means tree girth is a statistically significant linear predictor of timber
+#   volume.
+# - Confidence vs. Prediction Interval at Girth = 14 inches:
+#   At Girth = 14 inches, the predicted volume is 33.979 cu ft. The 95%
+#   confidence interval for the mean volume is [32.371, 35.586] (a width of
+#   3.215 cu ft), whereas the 95% prediction interval for a single individual
+#   tree is [25.135, 42.822] (a width of 17.687 cu ft). Mathematically, the
+#   prediction interval is much wider because its standard error formula
+#   includes an extra "+ 1" under the square root (SE_pred = s * sqrt(1 + 1/n + ...)),
+#   which accounts for both the uncertainty in estimating the average line and
+#   the natural random scatter of an individual tree around that line.
 
 # ==============================================================================
 #Part II: American Women Height & Weight Dataset (`women`) — 12 Points

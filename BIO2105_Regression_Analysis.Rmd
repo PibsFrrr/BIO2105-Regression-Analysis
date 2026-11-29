@@ -98,7 +98,7 @@ legend("topleft",
 
 > **Your Interpretation (Task 2):**
 >
-> -Direction: Using the scatter plot, it seems that the relationship between tree girth and timber volume is positive. When the tree's girth gets larger, its timber volume also increases.
+> - Direction: Using the scatter plot, it seems that the relationship between tree girth and timber volume is positive. When the tree's girth gets larger, its timber volume also increases.
 > - Form: It is mostly linear, though the points curve upward just a little bit at the very top for the thickest trees.
 > - Strength: It is very strong. Almost all the points sit pretty close to the orange regression line with no major outliers.
 ------------------------------------------------------------------------

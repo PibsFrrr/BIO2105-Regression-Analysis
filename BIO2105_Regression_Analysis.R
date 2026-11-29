@@ -154,6 +154,11 @@ print(paste("r^2 from correlation     :", round(r_bultin^2, 5)))
 
 # Interpretation (Task 6):
 
+# Value of R^2 = 0.93532 or 93.53%
+
+# Approximately 93.53% of the total variation in black cherry tree timber volume is explained by its linear relationship with tree girth, while the remaining 6.47% of the variation is due to other factors (such as tree height, trunk taper, or natural biological variation).
+
+
 # ==============================================================================
 # Task 7: Inference for Slope & Confidence vs. Prediction Intervals (3 Points)
 # ==============================================================================

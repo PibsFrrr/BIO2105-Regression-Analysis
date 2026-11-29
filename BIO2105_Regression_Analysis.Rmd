@@ -273,8 +273,10 @@ legend("topleft",
 ```
 
 > **Your Interpretation (Task 8):**
->
-> - **Fitted Equation & Linear Fit:** The fitted regression equation is $\hat{y} = -87.517 + 3.450x$ (meaning average weight increases by about 3.45 lbs per inch of height). The $R^2$ value is **0.991** (99.1%), and the slope has $t = 37.86$ ($df = 13$) with a $p$-value of **$1.09 \times 10^{-14}$**. Based solely on $R^2$ and the scatter plot, the linear fit appears extremely strong because the points hug the orange regression line very closely.
+> $$\hat{y} = -87.51667 + 3.45000x$$
+  *(where $x$ is height in inches and $\hat{y}$ is predicted average weight in lbs)*
+>  **Goodness-of-Fit & Slope Significance:** $R^2 = 0.991$ ($99.1\%$), and the $p$-value for the slope is $p = 1.09 \times 10^{-14}$ ($t = 37.85$, $\text{df} = 13$).
+> **Assessment of Linear Fit:** Based solely on $R^2 = 0.991$ and the scatter plot, the linear fit appears **very strong**—the observed data points fall tightly along the OLS regression line across the entire height range of $58$ to $72\text{ inches}$.
 
 ------------------------------------------------------------------------
 

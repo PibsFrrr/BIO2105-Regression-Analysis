@@ -103,55 +103,60 @@ legend("topleft",
 
 ### Task 3: Pearson's Correlation Coefficient ($r$) — Built-in vs. Manual Formula (3 Points)
 
-- **Goal:** Compute Pearson's $r$ using `cor()`, verify it manually using the standardized average product formula, and test for statistical significance using `cor.test()`.
+### Built-in Pearson Correlation
 
-$$r = \frac{1}{n-1}\sum_{i=1}^{n}\left(\frac{x_i - \bar{x}}{s_x}\right)\left(\frac{y_i - \bar{y}}{s_y}\right)$$
-
-```{r part1-task3}
-# Built-in Pearson correlation
+```{r}
 r_builtin <- cor(trees$Girth, trees$Volume)
-print(paste("Built-in correlation r =", round(r_builtin, 6)))
+r_builtin
+```
 
-# Manual calculation using standardized units
+### Manual Calculation
+
+```{r}
 n <- nrow(trees)
 x_bar <- mean(trees$Girth)
 y_bar <- mean(trees$Volume)
 s_x <- sd(trees$Girth)
 s_y <- sd(trees$Volume)
 
-r_manual <- (1 / (n - 1)) * sum(((trees$Girth - x_bar) / s_x) * ((trees$Volume - y_bar) / s_y))
-print(paste("Manual correlation r   =", round(r_manual, 6)))
+r_manual <- (1 / (n - 1)) * sum(
+  ((trees$Girth - x_bar) / s_x) *
+    ((trees$Volume - y_bar) / s_y)
+)
 
-# Significance test for correlation
+r_manual
+```
+
+### Significance Test
+
+```{r}
 cor.test(trees$Girth, trees$Volume)
 ```
 
-> **Your Interpretation (Task 3):**
->
-> - Confirm that `r_builtin` and `r_manual` match, and state the $t$-statistic, degrees of freedom, and $p$-value from `cor.test()`.
+### Interpretation
+
+The built-in and manually calculated Pearson correlation coefficients both resulted in 0.967119. This indicates a very strong positive linear relationship between Girth and Volume. The p-value is less than 0.05, showing that the correlation is statistically significant.
 
 ------------------------------------------------------------------------
 
 ### Task 4: Invariance Under Linear Transformation (2 Points)
 
-- **Goal:** Verify the theorem $r(cx + d, ay + b) = r(x, y)$ for $c > 0, a > 0$ by converting `Girth` from inches to centimeters ($1\text{ in} = 2.54\text{ cm}$) and `Volume` from cubic feet to liters ($1\text{ ft}^3 = 28.3168\text{ L}$).
+### Conversion of Units
 
-```{r part1-task4}
-# Convert units (linear scaling with positive constants)
+```{r}
 girth_cm <- 2.54 * trees$Girth
 volume_L <- 28.3168 * trees$Volume
 
-# Compare correlation before and after unit conversion
 r_metric <- cor(girth_cm, volume_L)
 
 print(paste("Original r (in, ft^3):", round(r_builtin, 6)))
-print(paste("Metric r   (cm, L)   :", round(r_metric, 6)))
-print(paste("Absolute difference  :", abs(r_builtin - r_metric)))
+print(paste("Metric r (cm, L):", round(r_metric, 6)))
+print(paste("Absolute difference:", abs(r_builtin - r_metric)))
 ```
 
-> **Your Interpretation (Task 4):**
->
-> - Explain why changing measurement units does not change $r$, and state whether the regression slope $b_1$ remains invariant under the same unit conversion.
+### Interpretation
+
+The correlation coefficient remained the same after converting Girth from inches to centimeters and Volume from cubic feet to liters. This shows that Pearson's correlation is not affected by positive changes in measurement units. The very small difference is due to computer rounding. However, the numerical value of the regression slope changes when the measurement units are converted.
 
 ------------------------------------------------------------------------
 
@@ -266,34 +271,47 @@ legend("topleft",
 
 ### Task 9: ANOVA Table & Sum of Squares Decomposition (4 Points)
 
-- **Goal:** Generate the ANOVA table via `anova()` and manually verify the sum-of-squares identity:
+### ANOVA Table
 
-$$SS_{\text{Total}} = SS_{\text{Regression}} + SS_{\text{Error}}$$
+```{r}
+data(women)
 
-```{r part2-task9}
-# Built-in ANOVA table
+women_model <- lm(weight ~ height, data = women)
+
 anova(women_model)
+```
 
-# Manual sum of squares calculation using fitted() and residuals()
-y_obs  <- women$weight
-y_hat  <- fitted(women_model)
-res    <- residuals(women_model)
+### Manual Sum of Squares Calculation
+
+```{r}
+y_obs <- women$weight
+y_hat <- fitted(women_model)
+res <- residuals(women_model)
 y_mean <- mean(y_obs)
 
 ss_total <- sum((y_obs - y_mean)^2)
-ss_reg   <- sum((y_hat - y_mean)^2)
+ss_reg <- sum((y_hat - y_mean)^2)
 ss_error <- sum(res^2)
 
-print(paste("SS_Total             :", round(ss_total, 4)))
-print(paste("SS_Reg               :", round(ss_reg, 4)))
-print(paste("SS_Error             :", round(ss_error, 4)))
-print(paste("SS_Reg + SS_Error    :", round(ss_reg + ss_error, 4)))
-print(paste("R^2 = SS_Reg/SS_Total:", round(ss_reg / ss_total, 6)))
+print(paste("SS_Total:", round(ss_total, 4)))
+print(paste("SS_Reg:", round(ss_reg, 4)))
+print(paste("SS_Error:", round(ss_error, 4)))
+print(paste("SS_Reg + SS_Error:", round(ss_reg + ss_error, 4)))
+print(paste("R-squared:", round(ss_reg / ss_total, 6)))
 ```
 
-> **Your Interpretation (Task 9):**
->
-> - Report $SS_{\text{Reg}}$, $SS_{\text{Error}}$, $SS_{\text{Total}}$, and the $F$-statistic from the ANOVA table, and verify that $F = t^2$ (comparing the ANOVA $F$-value to the squared slope $t$-statistic from Task 8).
+### Verification of F = t²
+
+```{r}
+slope_t <- summary(women_model)$coefficients["height", "t value"]
+
+print(paste("Slope t-statistic:", round(slope_t, 4)))
+print(paste("Squared t-statistic:", round(slope_t^2, 4)))
+```
+
+### Interpretation
+
+The ANOVA table shows that height has a statistically significant relationship with weight, as indicated by the F-value of 1433 and p-value of 1.091 × 10⁻¹⁴. The sum of squares decomposition confirms that the total variation is equal to the sum of the regression and error variations. The R-squared value of 0.991010 indicates that approximately 99.10% of the variation in weight is explained by height. Lastly, the squared t-statistic is approximately equal to the F-statistic.
 
 ------------------------------------------------------------------------
 

@@ -1,12 +1,12 @@
 # ==============================================================================
-# Formative Assessment 11: Mixed-Design Repeated Measures ANOVA
+# Formative Assessment 12: Regression Analysis 
 # BIO2105 - Group 2 - Biostatistics
 # ==============================================================================
 
 #Authors: Ayap, Princess Amberlin Mae | Domingo, Margaret | Ferrer, Phoebe Anne | Pepito, Yvonna Roselle 
 #Section 4
 
-#November 22, 2026
+#November 29, 2026
 
 
 # ==============================================================================
@@ -29,14 +29,42 @@
 # ==============================================================================
 # Task 3: Pearson's Correlation Coefficient (r) — Built-in vs. Manual Formula (3 Points)
 # ==============================================================================
+# Built-in Pearson correlation
+r_builtin <- cor(trees$Girth, trees$Volume)
 
+print(paste("Built-in correlation r =", round(r_builtin, 6)))
 
+# Manual calculation using standardized units
+n <- nrow(trees)
+x_bar <- mean(trees$Girth)
+y_bar <- mean(trees$Volume)
+s_x <- sd(trees$Girth)
+s_y <- sd(trees$Volume)
+
+r_manual <- (1 / (n - 1)) * sum(
+  ((trees$Girth - x_bar) / s_x) *
+    ((trees$Volume - y_bar) / s_y)
+)
+
+print(paste("Manual correlation r =", round(r_manual, 6)))
+
+# Significance test for correlation
+cor.test(trees$Girth, trees$Volume)
 
 # ==============================================================================
 # Task 4: Invariance Under Linear Transformation (2 Points)
 # ==============================================================================
+# Convert units
+girth_cm <- 2.54 * trees$Girth
+volume_L <- 28.3168 * trees$Volume
 
+# Calculate correlation after unit conversion
+r_metric <- cor(girth_cm, volume_L)
 
+# Compare correlations
+print(paste("Original r (in, ft^3):", round(r_builtin, 6)))
+print(paste("Metric r (cm, L):", round(r_metric, 6)))
+print(paste("Absolute difference:", abs(r_builtin - r_metric)))
 
 # ==============================================================================
 # Task 5: Simple Linear Regression Estimation & Centroid Property (3 Points)
@@ -69,8 +97,36 @@
 # ==============================================================================
 # Task 9: ANOVA Table & Sum of Squares Decomposition (4 Points)
 # ==============================================================================
+# Load the women dataset
+data(women)
 
+# Fit the linear regression model
+women_model <- lm(weight ~ height, data = women)
 
+# Display the ANOVA table
+anova(women_model)
+
+# Calculate the sum of squares manually
+y_obs <- women$weight
+y_hat <- fitted(women_model)
+res <- residuals(women_model)
+y_mean <- mean(y_obs)
+
+ss_total <- sum((y_obs - y_mean)^2)
+ss_reg <- sum((y_hat - y_mean)^2)
+ss_error <- sum(res^2)
+
+# Display the results
+print(paste("SS_Total:", round(ss_total, 4)))
+print(paste("SS_Reg:", round(ss_reg, 4)))
+print(paste("SS_Error:", round(ss_error, 4)))
+print(paste("SS_Reg + SS_Error:", round(ss_reg + ss_error, 4)))
+print(paste("R-squared:", round(ss_reg / ss_total, 6)))
+
+# Check whether F = t^2
+slope_t <- summary(women_model)$coefficients["height", "t value"]
+print(paste("Slope t-statistic:", round(slope_t, 4)))
+print(paste("Squared t-statistic:", round(slope_t^2, 4)))
 
 # ==============================================================================
 # Task 10: Residual Diagnostics & Assumption Checking (5 Points)

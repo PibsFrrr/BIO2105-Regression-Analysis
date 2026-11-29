@@ -20,7 +20,7 @@ This repository contains our exploration on regression analysis, using two built
 
 * `README.md`: Project overview & Reproduction steps.
 * `BIO2105_Regression_Analysis.R`: Documented executable R script covering all parts of the Paper.
-* `BIO2105_Regression_Analysis.Rmd`: R Markdown source document integrating code, outputs, visualizations, and APA interpretations.
+* `BIO2105_Regression_Analysis.Rmd`: R Markdown source.
 * `BIO2105_Regression_Analysis.html`: Rendered HTML report generated from the R Markdown source.
 
 ## How to Reproduce the Analysis

@@ -30,6 +30,7 @@ summary(trees[, c("Girth", "Volume")])
 # - Predictor (x) = Tree Girth (Girth), inches (in).
 # - Response (y) = Timber Volume (Volume), cubic feet (ft^3 / cu ft)
 # - Correlation is symmetric (r(x,y) = r(y,x)) because it just measures how strongly two variables move together after standardizing them into z-scores. Since multiplying two numbers gives the same answer no matter the order, flipping x and y doesn't change r. Regression is not symmetric because it actually tries to find y using x by minimizing vertical distances from the line. If you swap x and y, it minimizes horizontal distances instead, which gives you a completely different answer than your looking for.
+
 # ==============================================================================
 # Task 2: Scatter Plot with Fitted Regression Line (3 Points)
 # ==============================================================================

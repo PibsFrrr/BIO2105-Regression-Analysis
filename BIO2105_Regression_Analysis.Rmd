@@ -274,7 +274,7 @@ legend("topleft",
 
 > **Your Interpretation (Task 8):**
 >
-> - Write the fitted regression equation $\hat{y} = b_0 + b_1 x$ and report $R^2$ and the $p$-value for the slope. Based solely on $R^2$ and the scatter plot, does the linear fit appear strong?
+> - **Fitted Equation & Linear Fit:** The fitted regression equation is $\hat{y} = -87.517 + 3.450x$ (meaning average weight increases by about 3.45 lbs per inch of height). The $R^2$ value is **0.991** (99.1%), and the slope has $t = 37.86$ ($df = 13$) with a $p$-value of **$1.09 \times 10^{-14}$**. Based solely on $R^2$ and the scatter plot, the linear fit appears extremely strong because the points hug the orange regression line very closely.
 
 ------------------------------------------------------------------------
 

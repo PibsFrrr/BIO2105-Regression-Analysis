@@ -239,8 +239,8 @@ print(round(pi_indiv, 3))
 
 > **Your Interpretation (Task 7):**
 >
-> - Report the $t$-statistic, $p$-value, and 95% confidence interval for the slope $\beta_1$, and state your conclusion regarding $H_0: \beta_1 = 0$ at $\alpha = 0.05$.
-> - Compare the width of the 95% confidence interval and the 95% prediction interval at `Girth = 14` inches, and explain mathematically why the prediction interval is wider.
+> - **Hypothesis Test & CI for Slope ($\beta_1$):** From the model summary, the slope $b_1 = 5.066$ has a $t$-statistic of **20.48** ($df = 29$) and a tiny $p$-value of **$8.64 \times 10^{-19}$** ($< 0.05$). The 95% confidence interval for the true slope is **[4.560, 5.572]** cubic feet per inch. Since the $p$-value is far below $\alpha = 0.05$ (and 0 is not in the confidence interval), we reject $H_0: \beta_1 = 0$ and conclude that tree girth is a statistically significant predictor of timber volume.
+> - **Confidence vs. Prediction Interval at `Girth = 14` inches:** At `Girth = 14` inches, the predicted volume is **33.979** cu ft. The 95% confidence interval for the mean volume is **[32.371, 35.586]** (a width of **3.215** cu ft), while the 95% prediction interval for a single individual tree is **[25.135, 42.822]** (a width of **17.687** cu ft). Mathematically, the prediction interval is much wider because its standard error formula has an extra $+ 1$ inside the square root ($\text{SE}_{\text{pred}} = s\sqrt{1 + \frac{1}{n} + \frac{(x^* - \bar{x})^2}{\sum(x_i - \bar{x})^2}}$), which accounts for both the uncertainty in estimating the mean line *and* the random variation of an individual tree around that line.
 
 ------------------------------------------------------------------------
 

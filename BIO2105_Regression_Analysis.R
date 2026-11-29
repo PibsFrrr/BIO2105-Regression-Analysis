@@ -137,11 +137,9 @@ print(paste("Predicted y at x_bar  :", round(y_hat_at_xbar, 6)))
 
 # Interpretation (Task 5):
 # Fitted regression equation: y_hat = -36.943459 + 5.065856x
-  (where $x$ is tree girth in inches and $\hat{y}$ is predicted timber volume in cubic feet
-
-# Slope (b1 = 5.065856): For every 1-inch increase in black cherry tree girth, the predicted timber volume increases by 5.07 cubic feet on average, within the observed range of girths
-
-# Intercept (b0 = -36.943459): This represents the predicted timber volume when tree girth is 0 inches. However, it does not have a physically meaningful interpretation here because a tree cannot have a girth of 0 inches or a negative timber volume (-36.94 cubic feet), and x = 0 lies far outside the observed data range (extrapolation).
+  - (where $x$ is tree girth in inches and $\hat{y}$ is predicted timber volume in cubic feet
+# - Slope (b1 = 5.065856): For every 1-inch increase in black cherry tree girth, the predicted timber volume increases by 5.07 cubic feet on average, within the observed range of girths
+# - Intercept (b0 = -36.943459): This represents the predicted timber volume when tree girth is 0 inches. However, it does not have a physically meaningful interpretation here because a tree cannot have a girth of 0 inches or a negative timber volume (-36.94 cubic feet), and x = 0 lies far outside the observed data range (extrapolation).
 
 # ==============================================================================
 # Task 6: Coefficient of Determination (R^2) (2 Points)
@@ -153,10 +151,8 @@ print(paste("R-squared from summary ():", round(r_squared, 5)))
 print(paste("r^2 from correlation     :", round(r_bultin^2, 5)))
 
 # Interpretation (Task 6):
-
-# Value of R^2 = 0.93532 or 93.53%
-
-# Approximately 93.53% of the total variation in black cherry tree timber volume is explained by its linear relationship with tree girth, while the remaining 6.47% of the variation is due to other factors (such as tree height, trunk taper, or natural biological variation).
+# - Value of R^2 = 0.93532 or 93.53%
+# - Approximately 93.53% of the total variation in black cherry tree timber volume is explained by its linear relationship with tree girth, while the remaining 6.47% of the variation is due to other factors (such as tree height, trunk taper, or natural biological variation).
 
 
 # ==============================================================================
@@ -180,7 +176,7 @@ pi_indiv <- predict(tree_model, newdata = new_trees, interval = "prediction", le
 print("95% Prediction Intervals (Individual Response):")
 print(round(pi_indiv, 3))
 
-# Your Interpretation (Task 7):
+# Interpretation (Task 7):
 #
 # - Hypothesis Test & CI for Slope (beta_1):
 #   From the model summary, the slope b1 = 5.066 has a t-statistic of 20.48
@@ -209,7 +205,32 @@ print(round(pi_indiv, 3))
 # Task 8: Model Fitting & Scatter Plot (3 Points)
 # ==============================================================================
 
+data(women)
+head(women)
 
+women_model <- lm(weight ~ height, data = women)
+summary(women_model)
+
+plot(women$height, women$weight,
+     xlab = "Height (inches)",
+     ylab = "Weight (lbs)",
+     main = "American Women (Ages 30-39): Height vs. Weight (n = 15)",
+     pch = 19, col = "steelblue", cex = 1.2)
+grid(col = "gray80")
+abline(women_model, col = "darkorange", lwd = 2)
+legend("topleft",
+       legend = c("Observed Data", "OLS Regression Line"),
+       pch = c(19, NA), lty = c(NA, 1),
+       col = c("steelblue", "darkorange"), lwd = c(NA, 2))
+
+# Interpretation (Task 8):
+# - Fitted regression equation: y_hat = -87.51667 + 3.45000x
+#   (where x is height in inches and y_hat is predicted average weight in lbs).
+# - Coefficient of Determination: R^2 = 0.991 (99.1%).
+# - Slope p-value: p = 1.09e-14 (t = 37.85, df = 13).
+# - Assessment of Linear Fit: Based solely on R^2 = 0.991 and the scatter plot,
+#   the linear fit appears extremely strong, with the data points clustering tightly
+#   along the OLS regression line across the observed height range.
 
 # ==============================================================================
 # Task 9: ANOVA Table & Sum of Squares Decomposition (4 Points)

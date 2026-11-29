@@ -27,7 +27,10 @@ str(trees)
 summary(trees[, c("Girth", "Volume")])
 
 #Your Interpretation (Task 1):
-# - 
+# 
+# Predictor (x) = Tree Girth (Girth), inches (in).
+# Response (y) = Timber Volume (Volume), cubic feet (ft^3 / cu ft)
+# - Explain why the roles of x and y are exchangeable in correlation (r(x,y) = r(y,x)) but not symmetric in regression.
 
 # ==============================================================================
 # Task 2: Scatter Plot with Fitted Regression Line (3 Points)

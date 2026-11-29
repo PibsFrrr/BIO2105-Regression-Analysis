@@ -18,7 +18,16 @@
 # Task 1: Variable Roles & Data Exploration (2 Points)
 # ==============================================================================
 
+# Load built-in dataset
+data(trees)
 
+# Inspect first few rows, structure, and summary statistics
+head(trees)
+str(trees)
+summary(trees[, c("Girth", "Volume")])
+
+#Your Interpretation (Task 1):
+# - 
 
 # ==============================================================================
 # Task 2: Scatter Plot with Fitted Regression Line (3 Points)

@@ -1,8 +1,7 @@
 ---
 title: "BIO2105: Chapter 9 — Regression Analysis"
 subtitle: "Correlation, Simple Linear Regression, and Residual Diagnostics (30 Points)"
-author: "Student Name: Ayap, Princess Amberlin Mae | Domingo, Margaret | Ferrer, Phoebe Anne |
-  Gamido, Dhen Angelo | Pepito, Yvonna Roselle | Section: 4"
+author: "Student Name: Ayap, Princess Amberlin Mae | Domingo, Margaret | Ferrer, Phoebe Anne | Pepito, Yvonna Roselle | Section: 4"
 date: "`r Sys.Date()`"
 output:
   html_document:

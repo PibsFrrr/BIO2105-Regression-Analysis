@@ -85,7 +85,7 @@ print(paste("Manual correlation r =", round(r_manual, 6)))
 # Significance test for correlation
 cor.test(trees$Girth, trees$Volume)
 
-# Interpretation:
+# Interpretation (Task 3):
 # The Pearson correlation coefficient is 0.967119, indicating a very
 # strong positive linear relationship between Girth and Volume.
 # The manual calculation produced the same result as the built-in
@@ -108,7 +108,7 @@ print(paste("Original r (in, ft^3):", round(r_builtin, 6)))
 print(paste("Metric r (cm, L):", round(r_metric, 6)))
 print(paste("Absolute difference:", abs(r_builtin - r_metric)))
 
-# Interpretation:
+# Interpretation (Task 4):
 # The original and metric correlations are both 0.967119.
 # The absolute difference is approximately zero, showing that
 # converting Girth and Volume into metric units does not change

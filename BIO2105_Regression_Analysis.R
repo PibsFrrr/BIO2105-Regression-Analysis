@@ -119,13 +119,34 @@ print(paste("Absolute difference:", abs(r_builtin - r_metric)))
 # Task 5: Simple Linear Regression Estimation & Centroid Property (3 Points)
 # ==============================================================================
 
+# Extract OLS estimates (intercept b0 and slope b1)
+coeffs <- coef(tree_model)
+b0 <- coeffs[1]
+b1 <- coeffs[2]
+print(coeffs)
 
+# Verify slope formula: b1 = r * (s_y / s_x)
+b1_from_r <- r_builtin * (s_y / s_x)
+print(paste("Slope from lm()          :", round(b1, 6)))
+print(paste("Slope from r*(s_y/s_x)   :", round(b1_from_r, 6)))
+
+#V Verify regression line passes through centroid (x_bar, y_bar)
+y_hat_at_xbar <- b0 + b1  * x_bar
+print(paste("Sample mean y_bar     :", round(y_bar, 6)))
+print(paste("Predicted y at x_bar  :", round(y_hat_at_xbar, 6)))
+
+# Interpretation (Task 5):
 
 # ==============================================================================
 # Task 6: Coefficient of Determination (R^2) (2 Points)
 # ==============================================================================
 
+# Extract R^2 from model summary and verify R^2 = r^2
+r_squared <- summary(tree_model)$r.squared
+print(paste("R-squared from summary ():", round(r_squared, 5)))
+print(paste("r^2 from correlation     :", round(r_bultin^2, 5)))
 
+# Interpretation (Task 6):
 
 # ==============================================================================
 # Task 7: Inference for Slope & Confidence vs. Prediction Intervals (3 Points)

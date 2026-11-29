@@ -85,6 +85,14 @@ print(paste("Manual correlation r =", round(r_manual, 6)))
 # Significance test for correlation
 cor.test(trees$Girth, trees$Volume)
 
+# Interpretation:
+# The Pearson correlation coefficient is 0.967119, indicating a very
+# strong positive linear relationship between Girth and Volume.
+# The manual calculation produced the same result as the built-in
+# correlation function. The p-value is less than 0.05, showing that
+# the relationship is statistically significant. Therefore, as
+# Girth increases, Volume also tends to increase.
+
 # ==============================================================================
 # Task 4: Invariance Under Linear Transformation (2 Points)
 # ==============================================================================
@@ -99,6 +107,13 @@ r_metric <- cor(girth_cm, volume_L)
 print(paste("Original r (in, ft^3):", round(r_builtin, 6)))
 print(paste("Metric r (cm, L):", round(r_metric, 6)))
 print(paste("Absolute difference:", abs(r_builtin - r_metric)))
+
+# Interpretation:
+# The original and metric correlations are both 0.967119.
+# The absolute difference is approximately zero, showing that
+# converting Girth and Volume into metric units does not change
+# the Pearson correlation coefficient. This confirms that
+# correlation remains unchanged under positive linear scaling.
 
 # ==============================================================================
 # Task 5: Simple Linear Regression Estimation & Centroid Property (3 Points)
@@ -161,6 +176,17 @@ print(paste("R-squared:", round(ss_reg / ss_total, 6)))
 slope_t <- summary(women_model)$coefficients["height", "t value"]
 print(paste("Slope t-statistic:", round(slope_t, 4)))
 print(paste("Squared t-statistic:", round(slope_t^2, 4)))
+
+# Interpretation:
+# The ANOVA results show that height is a statistically significant
+# predictor of weight, with an F-value of 1433 and a p-value of
+# 1.091e-14. The total sum of squares (3362.9333) is equal to the
+# sum of the regression sum of squares (3332.7000) and error sum
+# of squares (30.2333). The R-squared value of 0.991010 indicates
+# that approximately 99.10% of the variation in weight is explained
+# by height. The squared t-statistic (1433.0243) is approximately
+# equal to the F-statistic, confirming the relationship between
+# the two tests in simple linear regression.
 
 # ==============================================================================
 # Task 10: Residual Diagnostics & Assumption Checking (5 Points)
